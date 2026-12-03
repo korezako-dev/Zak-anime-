@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAK ANIME · Maquette Interactive V3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="switchView('home')">☻ ZAK <span>ANIME</span></div>
+        <nav>
+            <ul>
+                <li><a onclick="switchView('home')" id="nav-home" class="active">Accueil</a></li>
+                <li><a onclick="switchView('home'); document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});">Catalogue</a></li>
+                <li><a onclick="switchView('account')" id="nav-account">Mon compte</a></li>
+                <li><a onclick="switchView('admin')" id="nav-admin">Administration</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- VUE 1 : ACCUEIL & CATALOGUE -->
+    <main id="view-home" class="view active">
+        <section class="hero">
+            <span class="badge">MAQUETTE INTERACTIVE · VF</span>
+            <h1>Ton univers anime<br>commence ici.</h1>
+            <p>Choisis tes animés, compose ton abonnement et retrouve tes épisodes au même endroit.</p>
+            <div class="cta-group">
+                <button class="btn btn-primary" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explorer le catalogue</button>
+                <button class="btn btn-secondary" onclick="switchView('account')">Mon espace</button>
+            </div>
+        </section>
+
+        <section class="container" id="catalogue">
+            <div class="controls">
+                <div>
+                    <h2>⚡ À découvrir</h2>
+                    <p class="subtitle">Sélection de démonstration</p>
+                </div>
+                <input type="text" id="searchInput" class="search-box" placeholder="Rechercher un animé..." onkeyup="filterAnimes()">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="setGenre('Tous', this)">Tous</button>
+                <button class="filter-btn" onclick="setGenre('Action', this)">Action</button>
+                <button class="filter-btn" onclick="setGenre('Fantaisie', this)">Fantaisie</button>
+                <button class="filter-btn" onclick="setGenre('Aventure', this)">Aventure</button>
+                <button class="filter-btn" onclick="setGenre('Mystère', this)">Mystère</button>
+                <button class="filter-btn" onclick="setGenre('École', this)">École</button>
+            </div>
+
+            <div class="grid" id="animeGrid"></div>
+        </section>
+    </main>
+
+    <!-- VUE 2 : FICHE ANIMÉ -->
+    <main id="view-detail" class="view container">
+        <button class="btn btn-secondary back-btn" onclick="switchView('home')">← Retour au catalogue</button>
+        <div id="detailContent"></div>
+    </main>
+
+    <!-- VUE 3 : MON COMPTE -->
+    <main id="view-account" class="view container">
+        <h2>👤 Mon espace · Abonnement à la carte</h2>
+        <p class="subtitle">Coche uniquement les séries que tu souhaites suivre ce mois-ci.</p>
+
+        <div class="sub-builder">
+            <div class="anime-selector" id="subList"></div>
+
+            <div class="summary-box">
+                <h3>Récapitulatif</h3>
+                <p class="subtitle small-top">Tarif : 1 500 FCFA / série</p>
+                <div class="price-tag" id="totalPrice">0 FCFA</div>
+                <p id="selectedCount" class="count-text">0 animé sélectionné</p>
+                <button class="btn btn-primary full-width" onclick="alert('Abonnement personnalisé enregistré avec succès !')">Valider ma sélection</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- VUE 4 : ADMINISTRATION -->
+    <main id="view-admin" class="view container">
+        <div class="admin-header">
+            <div>
+                <h2>⚙️ Administration · Gestion du catalogue</h2>
+                <p class="subtitle">Ajoute ou supprime des séries dans le catalogue de démonstration.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="resetDatabase()">Réinitialiser la démo</button>
+        </div>
+
+        <div class="admin-layout">
+            <!-- Formulaire d'ajout -->
+            <form class="admin-form" onsubmit="addAnime(event)">
+                <h3>Ajouter un nouvel animé</h3>
+                
+                <div class="form-group">
+                    <label>Titre de l'animé</label>
+                    <input type="text" id="newTitle" required placeholder="Ex: Les Gardiens du Temps">
+                </div>
+
+                <div class="form-group">
+                    <label>Initiales (2 lettres)</label>
+                    <input type="text" id="newInitials" maxlength="3" required placeholder="Ex: G T">
+                </div>
+
+                <div class="form-group">
+                    <label>Genres (séparés par une virgule)</label>
+                    <input type="text" id="newGenres" required placeholder="Ex: Action, Fantaisie">
+                </div>
+
+                <div class="form-group">
+                    <label>Synopsis</label>
+                    <textarea id="newSynopsis" rows="3" required placeholder="Résumé court de l'histoire..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre d'épisodes à générer</label>
+                    <input type="number" id="newEpCount" min="1" max="24" value="3" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width">+ Publier l'animé</button>
+            </form>
+
+            <!-- Liste de gestion -->
+            <div class="admin-list-box">
+                <h3>Séries en ligne (<span id="adminTotalCount">0</span>)</h3>
+                <div id="adminAnimeList" class="admin-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        ZAK ANIME · Maquette V3 · Interface de démonstration
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
